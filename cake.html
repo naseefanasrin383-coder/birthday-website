@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Cake Celebration</title><style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(to bottom,#040814,#15153d,#30145e);
+color:white;
+}
+
+/* Stars */
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.3;}
+to{opacity:1;}
+}
+
+.container{
+position:relative;
+z-index:10;
+padding:20px;
+max-width:400px;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+/* Cake */
+.cake{
+width:280px;
+max-width:85vw;
+border-radius:20px;
+box-shadow:0 0 20px rgba(255,255,255,.3);
+transition:1s;
+}
+
+.glow{
+animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{
+box-shadow:0 0 20px #fff;
+}
+to{
+box-shadow:
+0 0 40px #ff9cff,
+0 0 80px #9b59ff,
+0 0 120px #9b59ff;
+}
+}
+
+/* Buttons */
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#9b59ff;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* Fireworks */
+.firework{
+position:absolute;
+font-size:40px;
+animation:explode 2s infinite;
+pointer-events:none;
+}
+
+@keyframes explode{
+0%{
+transform:scale(0);
+opacity:1;
+}
+100%{
+transform:scale(2.5);
+opacity:0;
+}
+}
+
+#wishBtn,
+#message,
+#nextBtn{
+display:none;
+}
+
+#message{
+margin-top:20px;
+font-size:18px;
+line-height:1.5;
+animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+</style></head><body><div class="container"><h1>🎂 Cut The Birthday Cake 🎂</h1><img src="photo2.jpg" class="cake" id="cake"><br><button id="cutBtn" onclick="cutCake()">
+have the knife🔪
+</button><button id="wishBtn" onclick="makeWish()">
+🕯️ Make A Wish
+</button><div id="message">
+🎆 How is the cake? 🎆
+<br><br>
+Celebrating another year around the Sun, Let devesh shine as SUN. 💜✨
+</div><button id="nextBtn"
+onclick="window.location.href='memories.html'">
+📸 Touch to see more
+</button>
+
+</div><script>
+
+// Night stars
+for(let i=0;i<120;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+document.body.appendChild(star);
+}
+
+function fireworks(){
+
+let emojis=["🎆","🎇","✨","🌟"];
+
+for(let i=0;i<40;i++){
+
+let fw=document.createElement("div");
+fw.className="firework";
+
+fw.innerHTML=
+emojis[Math.floor(Math.random()*emojis.length)];
+
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*100+"vh";
+fw.style.animationDelay=Math.random()*2+"s";
+
+document.body.appendChild(fw);
+}
+}
+
+function cutCake(){
+
+document.getElementById("cutBtn").style.display="none";
+
+document.getElementById("cake").classList.add("glow");
+
+fireworks();
+
+setTimeout(()=>{
+document.getElementById("wishBtn").style.display="inline-block";
+},1500);
+}
+
+function makeWish(){
+
+document.getElementById("wishBtn").style.display="none";
+
+document.getElementById("message").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("nextBtn").style.display="inline-block";
+},2000);
+}
+</script></body>
+</html>

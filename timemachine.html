@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Machine</title><style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(to bottom,#020111,#0b1d51,#1b1464);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+text-align:center;
+}
+
+/* Stars */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.3;}
+to{opacity:1;}
+}
+
+.clock{
+font-size:120px;
+animation:spin 8s linear infinite;
+margin-bottom:20px;
+}
+
+@keyframes spin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#9b59ff;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.photo-box{
+display:none;
+margin-top:20px;
+animation:fadeIn 1.5s;
+}
+
+.photo-box img{
+width:280px;
+max-width:85vw;
+height:350px;
+object-fit:cover;
+border-radius:15px;
+border:6px solid white;
+box-shadow:0 0 25px rgba(255,255,255,.6);
+}
+
+.caption{
+margin-top:15px;
+font-size:20px;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:scale(.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+#finalText,
+#nextBtn{
+display:none;
+margin-top:20px;
+}
+
+#nextBtn{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#9b59ff;
+color:white;
+cursor:pointer;
+}
+</style></head><body><div class="clock">⏳</div><h1>Time Machine</h1><p>Travel back to some precious childhood memories ✨</p><br><button onclick="startJourney()" id="startBtn">
+⏳ Travel Back In Time
+</button><div class="photo-box" id="photoBox">
+<img id="photo">
+<div class="caption" id="caption"></div>
+</div><div id="finalText">
+💜 Some memories never grow old... 💜
+</div><button id="nextBtn"
+onclick="window.location.href='finalletter.html'">
+💌 Open Final Letter
+</button>
+
+<script>
+
+// Background stars
+for(let i=0;i<120;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+document.body.appendChild(star);
+}
+
+const photos=[
+"photo3.jpg",
+"photo4.jpg",
+"photo5.jpg",
+"photo6.jpg"
+];
+
+const captions=[
+"🧸 Tiny Beginnings",
+"🌈 Childhood Adventures",
+"💜 Beautiful Memories",
+"✨ A Special Journey"
+];
+
+let current=0;
+
+function startJourney(){
+
+document.getElementById("startBtn").style.display="none";
+
+const box=document.getElementById("photoBox");
+const img=document.getElementById("photo");
+const cap=document.getElementById("caption");
+
+box.style.display="block";
+
+showPhoto();
+
+function showPhoto(){
+
+img.src=photos[current];
+cap.innerHTML=captions[current];
+
+current++;
+
+if(current<photos.length){
+
+setTimeout(showPhoto,3000);
+
+}else{
+
+setTimeout(()=>{
+
+box.style.display="none";
+
+document.getElementById("finalText").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("nextBtn").style.display="inline-block";
+},2000);
+
+},3000);
+
+}
+}
+}
+</script></body>
+</html>
